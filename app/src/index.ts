@@ -1,7 +1,9 @@
 import express, { Application, Request, Response } from 'express';
 import { sequelize } from './config/db';
-import userRoutes from './routes/user.route';
+import userRoutes from './routes/user';
 import bodyParser from 'body-parser';
+import cors from 'cors'
+
 
 (async () => {
 	try {
@@ -19,19 +21,13 @@ import bodyParser from 'body-parser';
 
 
 const app: Application = express();
-const PORT = 3000;
-
+const PORT = process.env.PORT || 3000;
+app.use(cors());
 app.use(bodyParser.json());
+app.use(express.urlencoded({ extended: false }));
 
 app.use('/users', userRoutes);
-// sequelize.authenticate()
-// 	.then(() => console.log('DB connected'))
-// 	.catch((err) => console.error(err));
 
-
-app.get('/', (req: Request, res: Response) => {
-	res.send('Hello!');
-});
 
 app.listen(PORT, () => {
 	console.log(`Server running at http://localhost:${PORT}`);

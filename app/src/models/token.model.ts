@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/db';
 
-import Users from './user.model';
+import Users from './user/user.model';
 
 const Tokens = sequelize.define('tokens', {
 	token: {
