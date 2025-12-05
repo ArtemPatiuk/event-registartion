@@ -1,4 +1,4 @@
-import Event from '../models/event.model'
+import Event from '../models/event/event.model'
 
 export class EventsService {
 	async getAll() {

@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/db';
 import Users from './user/user.model';
-import Events from './event.model';
+import Events from './event/event.model';
 
 const Participants = sequelize.define('participants', {
 	id: {

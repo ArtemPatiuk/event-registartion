@@ -2,7 +2,7 @@ import express from 'express';
 import { Users, Events, Participants } from './models';
 import eventsRouter from './routes/events.routes'
 
-import userRoutes from './routes/user';
+import userRoutes from './routes/user.routes';
 import bodyParser from 'body-parser';
 import cors from 'cors'
 import { sequelize } from './config/db';
