@@ -8,7 +8,11 @@ interface JwtPayload {
 	exp: number;
 }
 
-export const auth = async (req: Request, res: Response, next: NextFunction) => {
+interface AuthRequest extends Request {
+	user?: any;
+}
+
+export const auth = async (req: AuthRequest, res: Response, next: NextFunction) => {
 	try {
 		const authHeader = req.headers.authorization;
 		if (!authHeader) {
@@ -29,6 +33,8 @@ export const auth = async (req: Request, res: Response, next: NextFunction) => {
 		if (!user) {
 			return res.status(401).json({ message: 'Користувача не знайдено' });
 		}
+		req.user = user;
+
 		next();
 	} catch (error) {
 		console.error(error);
