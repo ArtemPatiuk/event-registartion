@@ -44,5 +44,32 @@ export class EventsController {
 
 		res.json({ message: 'Успішно видалено' });
 	}
+	 async registerParticipant (req: Request, res: Response){
+		try {
+			// @ts-ignore
+			const userId = req.user.id;
+			const { eventId } = req.params;
+			const participant = await eventsService.register(eventId, userId)
+	
+			return res.status(201).json(participant);
+		} catch (e: any) {
+			console.log(e);
+			return res.status(500).json({ message: 'Помилка реєстрації.' });
+		}
+	};
+	
+	 async getUserRegisteredEvents (req: Request, res: Response){
+		try {
+			// @ts-ignore
+			const userId = req.user.id;
+	
+			const events = await eventsService.getUserEvents(userId);
+	
+			return res.json(events);
+		} catch (e) {
+			console.log(e);
+			return res.status(500).json({ message: 'Не вдалося отримати події.' });
+		}
+	};
 
 }
