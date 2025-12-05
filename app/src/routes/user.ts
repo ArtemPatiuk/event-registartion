@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import { auth } from '../middlewares/auth'
 import { validation } from '../middlewares/validation'
 import { loginSchema, registerSchema } from '../models/user/user-schema'
-import { login, register, current } from '../controllers/user'
+import { login, register, current } from '../controllers/user.controller'
 
 
 const router = Router();
